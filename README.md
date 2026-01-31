@@ -1,5 +1,5 @@
 # 🚗 FutureMotors
-Sistema de gestió de lloguer d'ordinadors amb Python.
+Sistema de gestió de lloguer de cotxes amb Python.
 Projecte per aprendre POO, Herència i Polimorfisme.
 
 ## 🚀 Com executar-ho
