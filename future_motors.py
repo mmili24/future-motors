@@ -1,21 +1,7 @@
-'''Heu de crear la classe `Vehicle`.
+from abc import ABC, abstractmethod
 
- 1. Té una **matrícula** (Pública, tothom la veu).
-     
- 2. Té un **model** (Protegit `_`, només per la marca i subclasses).
-     
- 3. Té els **quilòmetres** (Privat `__`, SECRET D'ESTAT).
-     
- 4. Crea un mètode `actualitzar_kms(nous_kms)`:
-     
-     - Si els nous kms són menors que els actuals -> **ERROR** (Algú intenta trucar el comptador!). Retorna `False`.
-         
-     - Si són majors -> Actualitza i retorna `True`.
-         
+class Vehicle(ABC):
 
-Entregueu l'enllaç al vostre repositor'''
-
-class Vehicle:
     def __init__(self, matricula, model, kms):
         self.matricula = matricula
         self._model = model
@@ -31,4 +17,35 @@ class Vehicle:
         self.__kms = nous_kms
         return True
                 
+    @abstractmethod
+    def calcular_preu(self, dies):
+        pass
 
+class Esportiu(Vehicle):
+
+    def calcular_preu(self, dies):
+        return dies * 100
+        
+class Camio(Vehicle):
+
+    def __init__(self, matricula, model, kms, tones):
+        super().__init__(matricula, model, kms)
+        self.tones = tones
+
+    def calcular_preu(self, dies):
+        return (dies * 50) + (self.tones * 20)
+
+class EmpresaRent:
+
+    def __init__(self):
+        self.vehicles = []
+    
+    def afegir_vehicle(self, vehicle):
+        self.vehicles.append(vehicle)
+    
+    def informe_guanys(self, dies):
+        guanys_totals = 0
+        for vehicle in self.vehicles:
+            preu = vehicle.calcular_preu(dies)
+            guanys_totals = guanys_totals + preu
+        return guanys_totals
